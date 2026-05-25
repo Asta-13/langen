@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Үгийн дэвтэр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #F5F0E8;
+  --surface: #FDFAF5;
+  --surface2: #EDE8DE;
+  --border: #D8CFC0;
+  --text: #1A1612;
+  --text2: #7A7068;
+  --text3: #B0A898;
+  --accent: #C4622D;
+  --accent2: #E8835A;
+  --accent-bg: #F9EDE5;
+  --mn: #1B6B4E; --mn-bg: #E3F4EC;
+  --en: #1A5296; --en-bg: #E3EEFF;
+  --zh: #9B2626; --zh-bg: #FDEAEA;
+  --jp: #7A4A10; --jp-bg: #FEF3E2;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* ── Header ── */
+.header {
+  padding: 32px 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--text);
+  line-height: 1.1;
+}
+.header-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-weight: 300;
+}
+.header-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--surface2);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 9px 6px;
+  font-size: 12.5px;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.tab i { font-size: 15px; }
+.tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.tab:hover:not(.active) { color: var(--text); }
+
+/* ── Sections ── */
+.section { display: none; animation: fadeUp 0.22s ease; }
+.section.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+}
+
+/* ── Lang Select ── */
+.lang-select { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.lang-btn {
+  background: var(--surface2);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.lang-btn.active { background: var(--accent-bg); border-color: var(--accent2); color: var(--accent); }
+.lang-btn:hover:not(.active) { border-color: var(--border); color: var(--text); }
+
+/* ── Fields ── */
+.field-group { margin-bottom: 14px; }
+.field-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+.field-group input, .field-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  resize: none;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.field-group input:focus, .field-group textarea:focus {
+  border-color: var(--accent2);
+  background: var(--surface);
+}
+.field-group textarea { height: 72px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── Save button ── */
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.save-btn:hover { background: #B3501F; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(196,98,45,0.3); }
+.save-btn:active { transform: translateY(0); }
+
+/* ── Today section label ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 18px 0 10px;
+}
+
+/* ── Word cards ── */
+.word-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: box-shadow 0.15s;
+}
+.word-card:hover { box-shadow: var(--shadow-md); }
+.word-card-main { flex: 1; min-width: 0; }
+.word-card-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.word-card-meaning { font-size: 12.5px; color: var(--text2); margin-top: 3px; }
+.word-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+.pill {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.pill-mn { background: var(--mn-bg); color: var(--mn); }
+.pill-en { background: var(--en-bg); color: var(--en); }
+.pill-zh { background: var(--zh-bg); color: var(--zh); }
+.pill-jp { background: var(--jp-bg); color: var(--jp); }
+
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 4px;
+  font-size: 17px;
+  transition: color 0.15s;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.del-btn:hover { color: #D04040; background: #FDEAEA; }
+
+/* ── Stats ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--accent); }
+.stat-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text3);
+  font-size: 14px;
+}
+.empty-state i { font-size: 36px; display: block; margin-bottom: 10px; opacity: 0.4; }
+
+/* ── Test ── */
+.test-flip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 28px;
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.test-flip-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, var(--accent-bg) 0%, transparent 60%);
+  pointer-events: none;
+}
+.test-flip-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.test-word-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  color: var(--text);
+  margin-bottom: 8px;
+  position: relative;
+}
+.test-hint {
+  font-size: 12px;
+  color: var(--text3);
+  font-style: italic;
+}
+.test-reveal {
+  display: none;
+  width: 100%;
+  margin-top: 18px;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.test-reveal.show { display: block; }
+.reveal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.reveal-lang { font-weight: 600; color: var(--text3); font-size: 11px; min-width: 70px; }
+.reveal-val { color: var(--text); }
+
+.test-btns { display: flex; gap: 8px; }
+.test-btn {
+  flex: 1;
+  padding: 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.test-btn:hover { background: var(--surface2); border-color: var(--accent2); color: var(--accent); }
+.test-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.test-btn.primary:hover { background: #B3501F; }
+
+/* ── Reel ── */
+.reel-preview {
+  background: var(--text);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.reel-preview::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,98,45,0.3), transparent 70%);
+  pointer-events: none;
+}
+.reel-main-word {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.reel-meaning-text { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+.reel-divider { border: none; border-top: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+.reel-lang-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  text-align: left;
+}
+.reel-flag { font-size: 18px; }
+.reel-word-text { font-size: 15px; font-weight: 500; color: #fff; }
+
+.reel-tips .tip-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.reel-tips .tip-item:last-child { border-bottom: none; }
+.tip-num {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.tip-content { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.tip-content strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+/* ── Word list divider ── */
+.word-item-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.word-item-list:last-child { border-bottom: none; }
+.word-date-tag { font-size: 10.5px; color: var(--text3); margin-top: 5px; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.25s ease;
+  pointer-events: none;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="header-title">Үгийн дэвтэр</div>
+      <div class="header-sub">Өдөр тутам үг нэм, цээжил, тест хий</div>
+    </div>
+    <div class="header-badge" id="streakBadge">0 үг</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('add')"><i class="ti ti-plus"></i> Нэмэх</button>
+    <button class="tab" onclick="showTab('list')"><i class="ti ti-list"></i> Жагсаалт</button>
+    <button class="tab" onclick="showTab('test')"><i class="ti ti-brain"></i> Тест</button>
+    <button class="tab" onclick="showTab('reel')"><i class="ti ti-video"></i> Reel</button>
+  </div>
+
+  <!-- ADD -->
+  <div id="add" class="section active">
+    <div class="card">
+      <div class="card-title">Хэл сонгох</div>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn active" data-lang="mn" onclick="toggleLang(this)">🇲🇳 Монгол</button>
+        <button class="lang-btn active" data-lang="en" onclick="toggleLang(this)">🇺🇸 Англи</button>
+        <button class="lang-btn active" data-lang="zh" onclick="toggleLang(this)">🇨🇳 Хятад</button>
+        <button class="lang-btn active" data-lang="jp" onclick="toggleLang(this)">🇯🇵 Япон</button>
+      </div>
+      <div id="langFields"></div>
+      <div class="field-group">
+        <label>Тайлбар / утга</label>
+        <textarea id="meaning" placeholder="Энэ үгийн утга, жишээ өгүүлбэр..."></textarea>
+      </div>
+      <button class="save-btn" onclick="saveWord()">
+        <i class="ti ti-device-floppy"></i> Хадгалах
+      </button>
+    </div>
+
+    <div id="todaySection" style="display:none">
+      <div class="section-label">Өнөөдөр нэмсэн</div>
+      <div id="todayWords"></div>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div id="list" class="section">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="totalCount">0</div>
+        <div class="stat-lbl">Нийт үг</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="todayCount">0</div>
+        <div class="stat-lbl">Өнөөдөр нэмсэн</div>
+      </div>
+    </div>
+    <div class="card" id="wordList">
+      <div class="empty-state">
+        <i class="ti ti-book-2"></i>
+        Үг байхгүй байна. Нэмэх таб дээрээс үг нэм!
+      </div>
+    </div>
+  </div>
+
+  <!-- TEST -->
+  <div id="test" class="section">
+    <div id="testEmpty" class="card">
+      <div class="empty-state"><i class="ti ti-brain"></i>Эхлэн үг нэмээрэй.</div>
+    </div>
+    <div id="testArea" style="display:none">
+      <div class="test-flip-card" id="testCard" onclick="revealAnswer()">
+        <div class="test-word-big" id="testWord">—</div>
+        <div class="test-hint" id="testHintLang">товшиж хариулт харах</div>
+        <div class="test-reveal" id="testReveal"></div>
+      </div>
+      <div class="test-btns">
+        <button class="test-btn" onclick="nextTestWord()"><i class="ti ti-arrow-right"></i> Дараагийн</button>
+        <button class="test-btn primary" onclick="randomTestWord()"><i class="ti ti-shuffle"></i> Санамсаргүй</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REEL -->
+  <div id="reel" class="section">
+    <div id="reelPreview"></div>
+    <div class="card">
+      <div class="card-title">Instagram Reel зөвлөмж</div>
+      <div class="reel-tips">
+        <div class="tip-item"><div class="tip-num">1</div><div class="tip-content"><strong>Дэлгэц бичлэг хийх</strong>QuickTime (Mac) эсвэл Xbox Game Bar (Win) ашиглан өдрийн үгийн картаа бичлэг хий.</div></div>
+        <div class="tip-item"><div class="tip-num">2</div><div class="tip-content"><strong>9:16 форматлах</strong>CapCut эсвэл Instagram дотоод засварлагч ашиглан 9:16 хэмжээнд тохируул. 15–30 секунд хамгийн тохиромжтой.</div></div>
+        <div class="tip-item"><div class="tip-num">3</div><div class="tip-content"><strong>Текст нэмэх</strong>Үгийг дэлгэцэнд томоор харуул → утга → 4 хэлний орчуулгыг ар ар нь гарга.</div></div>
+        <div class="tip-item"><div class="tip-num">4</div><div class="tip-content"><strong>Дуу нэмэх</strong>Trending audio эсвэл тайван instrumental хөгжим ашигла.</div></div>
+        <div class="tip-item"><div class="tip-num">5</div><div class="tip-content"><strong>Caption & хэштэг</strong>#wordoftheday #mongolian #learnlanguage #vocabulary</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LANGS = { mn: '🇲🇳 Монгол', en: '🇺🇸 Англи', zh: '🇨🇳 Хятад', jp: '🇯🇵 Япон' };
+const LANG_KEYS = ['mn','en','zh','jp'];
+const PILL_CLASS = { mn: 'pill-mn', en: 'pill-en', zh: 'pill-zh', jp: 'pill-jp' };
+let activeLangs = ['mn','en','zh','jp'];
+let words = [];
+let testIdx = 0;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function loadData() {
+  try { words = JSON.parse(localStorage.getItem('wordbook_v2') || '[]'); } catch(e) { words = []; }
+}
+function saveData() {
+  localStorage.setItem('wordbook_v2', JSON.stringify(words));
+  updateBadge();
+}
+function updateBadge() {
+  const today = new Date().toDateString();
+  const n = words.filter(w => w.date === today).length;
+  document.getElementById('streakBadge').textContent = n + ' үг';
+}
+
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab')[['add','list','test','reel'].indexOf(id)].classList.add('active');
+  if (id === 'list') renderList();
+  if (id === 'test') setupTest();
+  if (id === 'reel') renderReel();
+}
+
+function toggleLang(btn) {
+  const lang = btn.dataset.lang;
+  if (activeLangs.includes(lang) && activeLangs.length > 1) {
+    activeLangs = activeLangs.filter(l => l !== lang);
+    btn.classList.remove('active');
+  } else if (!activeLangs.includes(lang)) {
+    activeLangs.push(lang);
+    btn.classList.add('active');
+  }
+  renderLangFields();
+}
+
+function renderLangFields() {
+  const c = document.getElementById('langFields');
+  c.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = activeLangs.length >= 2 ? 'grid2' : '';
+  activeLangs.forEach(lang => {
+    const d = document.createElement('div');
+    d.className = 'field-group';
+    const placeholders = { mn:'Монгол үг', en:'English word', zh:'中文词汇', jp:'日本語の単語' };
+    d.innerHTML = `<label>${LANGS[lang]}</label><input type="text" id="input_${lang}" placeholder="${placeholders[lang]}">`;
+    grid.appendChild(d);
+  });
+  c.appendChild(grid);
+}
+
+function saveWord() {
+  const translations = {};
+  let hasAny = false;
+  activeLangs.forEach(lang => {
+    const val = (document.getElementById('input_'+lang)||{}).value?.trim();
+    if (val) { translations[lang] = val; hasAny = true; }
+  });
+  if (!hasAny) { showToast('Дор хаяж нэг үг оруулна уу.'); return; }
+  const meaning = document.getElementById('meaning').value.trim();
+  words.unshift({ id: Date.now(), date: new Date().toDateString(), translations, meaning });
+  saveData();
+  activeLangs.forEach(lang => { const el = document.getElementById('input_'+lang); if(el) el.value=''; });
+  document.getElementById('meaning').value = '';
+  renderTodayWords();
+  showToast('✓ Хадгалагдлаа');
+}
+
+function wordCardHTML(w, compact) {
+  const main = w.translations[LANG_KEYS.find(l => w.translations[l])] || '—';
+  const pills = LANG_KEYS.filter(l => w.translations[l])
+    .map(l => `<span class="pill ${PILL_CLASS[l]}">${LANGS[l].split(' ')[0]} ${w.translations[l]}</span>`).join('');
+  if (compact) {
+    return `<div class="word-card">
+      <div class="word-card-main">
+        <div class="word-card-title">${main}</div>
+        ${w.meaning ? `<div class="word-card-meaning">${w.meaning}</div>` : ''}
+        <div class="word-pills">${pills}</div>
+      </div>
+      <button class="del-btn" onclick="deleteWord(${w.id})"><i class="ti ti-trash"></i></button>
+    </div>`;
+  }
+  return `<div class="word-item-list">
+    <div style="flex:1;min-width:0;">
+      <div class="word-card-title">${main}</div>
+      ${w.meaning ? `<div class="word-card-meaning">${w.meaning}</div>` : ''}
+      <div class="word-pills" style="margin-top:8px;">${pills}</div>
+      <div class="word-date-tag">${w.date}</div>
+    </div>
+    <button class="del-btn" onclick="deleteWord(${w.id});renderList()"><i class="ti ti-trash"></i></button>
+  </div>`;
+}
+
+function renderTodayWords() {
+  const today = new Date().toDateString();
+  const todayW = words.filter(w => w.date === today);
+  const sec = document.getElementById('todaySection');
+  const c = document.getElementById('todayWords');
+  if (!todayW.length) { sec.style.display = 'none'; return; }
+  sec.style.display = '';
+  c.innerHTML = todayW.slice(0, 5).map(w => wordCardHTML(w, true)).join('');
+}
+
+function renderList() {
+  const today = new Date().toDateString();
+  document.getElementById('totalCount').textContent = words.length;
+  document.getElementById('todayCount').textContent = words.filter(w => w.date === today).length;
+  const c = document.getElementById('wordList');
+  if (!words.length) {
+    c.innerHTML = '<div class="empty-state"><i class="ti ti-book-2"></i>Үг байхгүй байна. Нэмэх таб дээрээс үг нэм!</div>';
+    return;
+  }
+  c.innerHTML = words.map(w => wordCardHTML(w, false)).join('');
+}
+
+function deleteWord(id) {
+  words = words.filter(w => w.id !== id);
+  saveData();
+  renderTodayWords();
+  showToast('Устгагдлаа');
+}
+
+function setupTest() {
+  if (!words.length) {
+    document.getElementById('testEmpty').style.display = '';
+    document.getElementById('testArea').style.display = 'none';
+    return;
+  }
+  document.getElementById('testEmpty').style.display = 'none';
+  document.getElementById('testArea').style.display = '';
+  testIdx = 0;
+  showTestWord(testIdx);
+}
+
+function showTestWord(idx) {
+  const w = words[idx % words.length];
+  const langs = LANG_KEYS.filter(l => w.translations[l]);
+  const showLang = langs[0];
+  document.getElementById('testWord').textContent = w.translations[showLang];
+  document.getElementById('testHintLang').textContent = LANGS[showLang] + ' — товшиж хариулт харах';
+  const ans = langs.slice(1).map(l => `<div class="reveal-row"><span class="reveal-lang">${LANGS[l]}</span><span class="reveal-val">${w.translations[l]}</span></div>`).join('');
+  const meaning = w.meaning ? `<div class="reveal-row"><span class="reveal-lang">Утга</span><span class="reveal-val" style="color:var(--text2)">${w.meaning}</span></div>` : '';
+  document.getElementById('testReveal').innerHTML = ans + meaning;
+  document.getElementById('testReveal').classList.remove('show');
+}
+
+function revealAnswer() {
+  document.getElementById('testReveal').classList.add('show');
+  document.getElementById('testHintLang').textContent = '↑ бүх орчуулга';
+}
+
+function nextTestWord() { testIdx = (testIdx + 1) % words.length; showTestWord(testIdx); }
+function randomTestWord() { testIdx = Math.floor(Math.random() * words.length); showTestWord(testIdx); }
+
+function renderReel() {
+  const c = document.getElementById('reelPreview');
+  if (!words.length) { c.innerHTML = ''; return; }
+  const w = words[0];
+  const langs = LANG_KEYS.filter(l => w.translations[l]);
+  const main = w.translations[langs[0]];
+  const rows = langs.map(l => `
+    <div class="reel-lang-row">
+      <span class="reel-flag">${LANGS[l].split(' ')[0]}</span>
+      <span class="reel-word-text">${w.translations[l]}</span>
+    </div>`).join('');
+  c.innerHTML = `<div class="reel-preview">
+    <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:14px;">Word of the Day</div>
+    <div class="reel-main-word">${main}</div>
+    ${w.meaning ? `<div class="reel-meaning-text">${w.meaning}</div>` : ''}
+    <hr class="reel-divider">
+    ${rows}
+  </div>`;
+}
+
+loadData();
+renderLangFields();
+renderTodayWords();
+updateBadge();
+</script>
+</body>
+</html>
